@@ -166,7 +166,7 @@ const AssignmentDetail = () => {
           <span>GV phụ trách: {assignment.teacher?.name}</span>
         </div>
 
-        <div style={{ backgroundColor: '#f0f7f6', padding: '16px', borderRadius: '8px', border: '1px solid var(--border)' }}>
+        <div style={{ backgroundColor: 'var(--bg-main)', padding: '16px', borderRadius: '8px', border: '1px solid var(--border)' }}>
           <h4 style={{ fontWeight: 600, marginBottom: '6px' }}>Yêu cầu đề bài:</h4>
           <p style={{ whiteSpace: 'pre-line', color: 'var(--text-main)' }}>{assignment.description}</p>
         </div>
@@ -194,7 +194,7 @@ const AssignmentDetail = () => {
           {mySubmission && (
             <div
               style={{
-                backgroundColor: mySubmission.status === 'graded' ? 'var(--success-bg)' : '#f0f7f6',
+                backgroundColor: mySubmission.status === 'graded' ? 'var(--success-bg)' : 'var(--bg-main)',
                 padding: '16px',
                 borderRadius: '8px',
                 border: '1px solid var(--border)',
@@ -209,7 +209,7 @@ const AssignmentDetail = () => {
               </div>
 
               {mySubmission.status === 'graded' && (
-                <div style={{ margin: '12px 0', padding: '12px', background: '#fff', borderRadius: '8px', border: '1px solid #b6e9c1' }}>
+                <div style={{ margin: '12px 0', padding: '12px', background: 'var(--card-bg)', borderRadius: '8px', border: '1px solid var(--border)' }}>
                   <div className="flex items-center gap-2" style={{ color: 'var(--success)', fontWeight: 700, fontSize: '1.1rem' }}>
                     <Award size={20} /> Điểm số đạt được: {mySubmission.score} / {assignment.maxScore}
                   </div>

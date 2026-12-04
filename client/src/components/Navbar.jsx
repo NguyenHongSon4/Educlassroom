@@ -10,9 +10,11 @@ import {
   Award,
   Layers,
   LayoutDashboard,
+  Moon,
+  Sun,
 } from 'lucide-react';
 
-const Navbar = () => {
+const Navbar = ({ theme, onToggleTheme }) => {
   const { user, logout, isAdmin, isTeacher, isStudent } = useAuth();
   const navigate = useNavigate();
 
@@ -30,6 +32,15 @@ const Navbar = () => {
         </Link>
 
         <nav className="nav-links">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={`Chuyển sang giao diện ${theme === 'light' ? 'tối' : 'sáng'}`}
+            title={`Chuyển sang giao diện ${theme === 'light' ? 'tối' : 'sáng'}`}
+          >
+            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
           {user ? (
             <>
               <NavLink
